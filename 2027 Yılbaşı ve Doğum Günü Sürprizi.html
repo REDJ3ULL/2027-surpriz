@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 → 2027 | İyi ki Varsın Sevgilim</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --gold-primary: #F5D061;
+            --gold-light: #FFF1B8;
+            --amber-glow: rgba(245, 208, 97, 0.35);
+            --bg-deep: #040711;
+            --bg-midnight: #0B1226;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 35%, #111A36 0%, #070B18 55%, #03050A 100%);
+            color: #F8F6F0;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+        }
+
+        /* Canvas full screen */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(16, 24, 48, 0.58) 0%, rgba(8, 12, 26, 0.72) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(245, 208, 97, 0.25);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(245, 208, 97, 0.06);
+        }
+
+        /* Glowing Text */
+        .text-gold-glow {
+            color: #FFF4CC;
+            text-shadow: 0 0 20px rgba(245, 208, 97, 0.55), 0 0 40px rgba(217, 155, 38, 0.25);
+        }
+
+        /* Button Shimmer */
+        .btn-gold {
+            background: linear-gradient(135deg, #E8B93D 0%, #F7DF8D 50%, #D99B26 100%);
+            background-size: 200% auto;
+            color: #0B1021;
+            box-shadow: 0 0 25px rgba(245, 208, 97, 0.45), 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 35px rgba(245, 208, 97, 0.7), 0 12px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Phase Transitions */
+        .phase-transition {
+            transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 1.4s ease;
+        }
+
+        .hidden-phase {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(30px) scale(0.97);
+            filter: blur(8px);
+        }
+
+        .exit-up {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-55px) scale(1.03);
+            filter: blur(6px);
+        }
+
+        .active-phase {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Message Line Fade-in */
+        .msg-line {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 1.3s ease, transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .msg-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Hearts */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-75vh) scale(1.25) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: 80px;
+            pointer-events: none;
+            z-index: 40;
+            animation: floatUp var(--dur) ease-out forwards;
+            filter: drop-shadow(0 0 8px rgba(245, 208, 97, 0.6));
+        }
+
+        /* Custom subtle scrollbar for smaller mobile viewports */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(245, 208, 97, 0.25);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between items-center relative selection:bg-amber-300/30 selection:text-amber-100">
+
+    <!-- Background Canvas for Bokeh, Stars, Snow & Fireworks -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Subtle Ambient Top Glow -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[80vw] h-[35vh] bg-amber-400/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Top Year Badge -->
+    <header class="w-full pt-6 pb-2 flex justify-center items-center z-20 pointer-events-none">
+        <div class="px-5 py-1.5 rounded-full border border-amber-200/20 bg-slate-950/40 backdrop-blur-md flex items-center gap-3 text-xs sm:text-sm tracking-[0.22em] text-amber-200/90 uppercase font-light">
+            <span>2026</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_#F5D061]"></span>
+            <span>2027</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 w-full flex-1 flex items-center justify-center px-4 sm:px-6 overflow-hidden">
+
+        <!-- COVER / ENTRY SCREEN -->
+        <section id="cover-screen" class="phase-transition active-phase absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+            <div class="mb-5 inline-flex items-center justify-center w-14 h-14 rounded-full border border-amber-300/30 bg-amber-400/10 text-amber-200 shadow-[0_0_30px_rgba(245,208,97,0.2)]">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <p class="text-xs sm:text-sm tracking-[0.3em] uppercase text-amber-200/75 mb-3">Sana Özel Bir Yılbaşı Sürprizi</p>
+            <h1 class="font-serif-elegant text-4xl sm:text-6xl font-normal text-gold-glow mb-4 leading-tight">
+                Yeni Yılın Kutlu Olsun<br><span class="italic">Sevgilim</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300/80 max-w-md mb-10 font-light leading-relaxed">
+                Bu gece sana söylemek istediklerim var...
+            </p>
+            <button id="start-btn" class="btn-gold px-9 py-4 rounded-full font-medium text-sm sm:text-base tracking-wider flex items-center gap-2.5 cursor-pointer">
+                <span>Sürprizi Aç</span>
+                <span class="text-lg">✨</span>
+            </button>
+        </section>
+
+        <!-- PHASE 1: INTRO TEXT -->
+        <section id="intro-screen" class="phase-transition hidden-phase absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+            <div class="max-w-3xl">
+                <h2 class="font-serif-elegant text-3xl sm:text-5xl md:text-6xl italic text-gold-glow leading-snug tracking-wide">
+                    “Nice mutlu yıllara sevgilim,<br class="hidden sm:block"> bu mesaj senin...”
+                </h2>
+                <div class="mt-8 flex justify-center">
+                    <div class="h-[1px] w-24 bg-gradient-to-r from-transparent via-amber-300/70 to-transparent"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHASE 2: MAIN ROMANTIC MESSAGE CARD -->
+        <section id="message-screen" class="phase-transition hidden-phase w-full max-w-2xl max-h-[68vh] sm:max-h-[70vh] flex flex-col items-center">
+            <div class="glass-card w-full rounded-3xl p-6 sm:p-10 md:p-12 overflow-y-auto custom-scroll relative">
+                <!-- Decorative Corner Sparkles -->
+                <div class="absolute top-5 right-6 text-amber-300/40 pointer-events-none">
+                    <i data-lucide="heart" class="w-5 h-5 fill-amber-300/20"></i>
+                </div>
+
+                <!-- Romantic Message Paragraphs -->
+                <div id="message-container" class="font-serif-elegant text-xl sm:text-2xl md:text-[26px] leading-[1.65] text-amber-50/95 space-y-5 font-normal">
+                    <p class="msg-line" data-delay="0">
+                        Tanışalı neredeyse 5 ay oldu, 5 ay oldu ama sanki <span class="italic text-amber-200">uzuuun uzuuuun yıllardır</span> seninle bir hayatı paylaşıyor gibiyim.
+                    </p>
+                    <p class="msg-line" data-delay="1">
+                        2026’nın güzel yanı seninle tanıştıktan sonra başladı ve öncesini silip süpürdü. 5 ayda çiçek eksen büyümez, biz koskoca bir aşkı, sevgiyi büyüttük.
+                    </p>
+                    <p class="msg-line" data-delay="2">
+                        Umarım büyüttüğümüz bu sevgi bizi tek bir hayatı paylaşmaya kadar sürükler.
+                    </p>
+                    <p class="msg-line" data-delay="3">
+                        2027 bizim için sağlıklı, mutlu ve huzurlu geçsin. Umarım hep birlikte oluruz.
+                    </p>
+                    <p class="msg-line text-gold-glow italic text-2xl sm:text-3xl pt-2" data-delay="4">
+                        Seni seviyorum sevgilim, iyi ki varsın.<br>Mutlu yıllar. ❤️
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Controls & Footer Badge -->
+    <footer class="w-full px-4 pb-5 pt-2 flex flex-col items-center gap-3 z-20">
+        <!-- Control Bar (hidden until started) -->
+        <div id="controls-bar" class="opacity-0 pointer-events-none transition-all duration-700 translate-y-4 glass-card rounded-full px-4 sm:px-5 py-2.5 flex items-center gap-2.5 sm:gap-3 flex-wrap justify-center">
+            <button id="replay-btn" class="px-4 py-2 rounded-full bg-slate-800/60 hover:bg-slate-700/60 border border-amber-200/15 text-amber-100/90 text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer" title="Tekrar Oynat">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Tekrar Oynat</span>
+            </button>
+
+            <button id="music-toggle-btn" class="px-3 py-2 rounded-full bg-slate-800/60 hover:bg-slate-700/60 border border-amber-200/15 text-amber-200/90 text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer" title="Arka Plan Müziği Aç/Kapat">
+                <i id="music-icon" data-lucide="music" class="w-4 h-4"></i>
+            </button>
+
+            <div class="w-[1px] h-5 bg-amber-200/20 mx-0.5 hidden sm:block"></div>
+
+            <button id="celebrate-btn" class="btn-gold px-5 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer">
+                <span>Kutla</span>
+                <span>🎉</span>
+            </button>
+        </div>
+
+        <!-- Subtle Footer Badge -->
+        <p class="text-[11px] sm:text-xs tracking-[0.22em] text-amber-100/45 uppercase font-light">
+            2026 → 2027 &nbsp;|&nbsp; İyi ki Varsın
+        </p>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // DOM Elements
+        const coverScreen = document.getElementById('cover-screen');
+        const introScreen = document.getElementById('intro-screen');
+        const messageScreen = document.getElementById('message-screen');
+        const startBtn = document.getElementById('start-btn');
+        const controlsBar = document.getElementById('controls-bar');
+        const replayBtn = document.getElementById('replay-btn');
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const celebrateBtn = document.getElementById('celebrate-btn');
+        const msgLines = document.querySelectorAll('.msg-line');
+
+        // App State
+        let isMusicOn = true;
+        let phaseTimers = [];
+
+        // ==========================================
+        // 1. AMBIENT BACKGROUND MUSIC (Web Audio API)
+        // ==========================================
+        let audioCtx = null;
+        let musicInterval = null;
+        let masterGain = null;
+
+        function initAmbientMusic() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.08; // Gentle background level
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            startChordLoop();
+        }
+
+        function playWarmNote(freq, duration = 5.5, volume = 0.25) {
+            if (!audioCtx || !isMusicOn) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            // Soft lowpass for warm piano/pad texture
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(650, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 1.2);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGain);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.1);
+        }
+
+        function startChordLoop() {
+            if (musicInterval) clearInterval(musicInterval);
+            // Romantic warm chord progression (Fmaj7, Em7, Dm7, Cmaj7)
+            const chords = [
+                [174.61, 220.00, 261.63, 329.63],
+                [164.81, 196.00, 246.94, 293.66],
+                [146.83, 174.61, 220.00, 261.63],
+                [130.81, 164.81, 196.00, 246.94]
+            ];
+            let step = 0;
+
+            const playNextChord = () => {
+                if (!isMusicOn) return;
+                const chord = chords[step % chords.length];
+                chord.forEach((freq, idx) => {
+                    setTimeout(() => playWarmNote(freq, 5.8, idx === 0 ? 0.28 : 0.16), idx * 260);
+                });
+                step++;
+            };
+
+            playNextChord();
+            musicInterval = setInterval(playNextChord, 5200);
+        }
+
+        musicToggleBtn.addEventListener('click', () => {
+            isMusicOn = !isMusicOn;
+            const iconEl = document.getElementById('music-icon');
+            if (isMusicOn) {
+                if (masterGain && audioCtx) {
+                    masterGain.gain.setTargetAtTime(0.08, audioCtx.currentTime, 0.3);
+                }
+                iconEl.setAttribute('data-lucide', 'music');
+                musicToggleBtn.classList.remove('opacity-50');
+            } else {
+                if (masterGain && audioCtx) {
+                    masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+                }
+                iconEl.setAttribute('data-lucide', 'volume-x');
+                musicToggleBtn.classList.add('opacity-50');
+            }
+            lucide.createIcons();
+        });
+
+        // ==========================================
+        // 2. USER FLOW & TEXT ANIMATION TIMELINE
+        // ==========================================
+        function clearPhaseTimers() {
+            phaseTimers.forEach(t => clearTimeout(t));
+            phaseTimers = [];
+        }
+
+        function resetMessageLines() {
+            msgLines.forEach(line => line.classList.remove('visible'));
+        }
+
+        function runExperience() {
+            clearPhaseTimers();
+            resetMessageLines();
+
+            // Show Phase 1: Intro Text
+            introScreen.classList.remove('hidden-phase', 'exit-up');
+            introScreen.classList.add('active-phase');
+            messageScreen.classList.remove('active-phase');
+            messageScreen.classList.add('hidden-phase');
+
+            // After 3.6 seconds, slide/fade intro up and show Phase 2 Main Message
+            phaseTimers.push(setTimeout(() => {
+                introScreen.classList.remove('active-phase');
+                introScreen.classList.add('exit-up');
+
+                phaseTimers.push(setTimeout(() => {
+                    messageScreen.classList.remove('hidden-phase');
+                    messageScreen.classList.add('active-phase');
+
+                    // Reveal each paragraph softly line by line
+                    msgLines.forEach((line, idx) => {
+                        const delay = idx * 2400 + 300;
+                        phaseTimers.push(setTimeout(() => {
+                            line.classList.add('visible');
+                        }, delay));
+                    });
+                }, 950));
+            }, 3600));
+        }
+
+        startBtn.addEventListener('click', () => {
+            initAmbientMusic();
+            coverScreen.classList.remove('active-phase');
+            coverScreen.classList.add('exit-up');
+
+            // Show bottom controls bar
+            controlsBar.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            controlsBar.classList.add('opacity-100', 'translate-y-0');
+
+            // Trigger celebratory burst
+            launchFireworkBurst(3);
+            spawnFloatingHearts(10);
+
+            // Start Text Flow
+            runExperience();
+        });
+
+        replayBtn.addEventListener('click', () => {
+            launchFireworkBurst(2);
+            runExperience();
+        });
+
+        celebrateBtn.addEventListener('click', () => {
+            launchFireworkBurst(5);
+            spawnFloatingHearts(16);
+        });
+
+        function spawnFloatingHearts(count = 10) {
+            const symbols = ['❤️', '✨', '💛', '🤍', '💫'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = `${10 + Math.random() * 80}vw`;
+                heart.style.fontSize = `${16 + Math.random() * 18}px`;
+                heart.style.setProperty('--dur', `${3.2 + Math.random() * 2.5}s`);
+                heart.style.setProperty('--rot', `${(Math.random() - 0.5) * 45}deg`);
+                heart.style.animationDelay = `${Math.random() * 0.6}s`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 6500);
+            }
+        }
+
+        // ==========================================
+        // 4. CANVAS: BOKEH, STARS, SNOW & FIREWORKS
+        // ==========================================
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Bokeh & Stars
+        const bokehParticles = Array.from({ length: 28 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 18 + Math.random() * 55,
+            vx: (Math.random() - 0.5) * 0.18,
+            vy: -0.08 - Math.random() * 0.15,
+            alpha: 0.03 + Math.random() * 0.07,
+            color: Math.random() > 0.35 ? '245, 208, 97' : '255, 190, 105'
+        }));
+
+        const snowStars = Array.from({ length: 90 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.6 + Math.random() * 1.8,
+            vy: 0.25 + Math.random() * 0.65,
+            vx: (Math.random() - 0.5) * 0.25,
+            alpha: 0.25 + Math.random() * 0.65,
+            twinkle: Math.random() * Math.PI * 2
+        }));
+
+        // Fireworks
+        let fireworks = [];
+        class Particle {
+            constructor(x, y, color, speed, angle, size) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = 0.012 + Math.random() * 0.014;
+                this.size = size;
+            }
+            update() {
+                this.vx *= 0.96;
+                this.vy *= 0.96;
+                this.vy += 0.035; // gentle gravity
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFirework(x, y) {
+            const palette = ['#FFF3B8', '#F5D061', '#FFB84D', '#FFD1DC', '#FFFFFF'];
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            const count = 42;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = 1.6 + Math.random() * 3.8;
+                fireworks.push(new Particle(x, y, color, speed, angle, 1.2 + Math.random() * 1.6));
+            }
+        }
+
+        function launchFireworkBurst(amount = 3) {
+            for (let i = 0; i < amount; i++) {
+                setTimeout(() => {
+                    const fx = width * (0.15 + Math.random() * 0.7);
+                    const fy = height * (0.12 + Math.random() * 0.38);
+                    createFirework(fx, fy);
+                }, i * 380);
+            }
+        }
+
+        // Occasional soft automatic fireworks
+        setInterval(() => {
+            if (Math.random() > 0.35) {
+                createFirework(width * (0.15 + Math.random() * 0.7), height * (0.1 + Math.random() * 0.35));
+            }
+        }, 4200);
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw Bokeh
+            for (const b of bokehParticles) {
+                b.x += b.vx;
+                b.y += b.vy;
+                if (b.y + b.r < 0) { b.y = height + b.r; b.x = Math.random() * width; }
+                const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+                grad.addColorStop(0, `rgba(${b.color}, ${b.alpha})`);
+                grad.addColorStop(1, `rgba(${b.color}, 0)`);
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Draw Snow / Stars
+            for (const s of snowStars) {
+                s.y += s.vy;
+                s.x += s.vx;
+                s.twinkle += 0.03;
+                if (s.y > height) { s.y = -5; s.x = Math.random() * width; }
+                if (s.x > width) s.x = 0;
+                if (s.x < 0) s.x = width;
+
+                const currentAlpha = s.alpha * (0.6 + 0.4 * Math.sin(s.twinkle));
+                ctx.fillStyle = `rgba(255, 248, 225, ${currentAlpha})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Draw Fireworks
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const p = fireworks[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) fireworks.splice(i, 1);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // Start animation loop on load
+        window.onload = function () {
+            animate();
+        };
+    </script>
+</body>
+</html>
